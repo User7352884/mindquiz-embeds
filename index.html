@@ -69,17 +69,17 @@
 
     .dots span {
       display: inline-block;
-      animation: dotWave 1.4s infinite ease-in-out;
+      animation: dotWave 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
       color: var(--green-mid);
       font-weight: 700;
     }
 
     .dots span:nth-child(2) {
-      animation-delay: 0.2s;
+      animation-delay: 0.25s;
     }
 
     .dots span:nth-child(3) {
-      animation-delay: 0.4s;
+      animation-delay: 0.5s;
     }
 
     .percent-readout {
@@ -104,7 +104,7 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--green-mid), var(--green-dark));
-      transition: width 0.18s ease-out;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Blurred calculation zone (bars + text lines) */
@@ -132,13 +132,14 @@
       height: 11px;
       border-radius: 999px;
       background: var(--green-dark);
-      animation: textCalc 2.2s ease-in-out infinite alternate;
+      animation: textCalc 5.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
     }
 
     .text-bar.secondary {
       background: var(--green-mid);
       animation-name: textCalcAlt;
-      animation-duration: 2.6s;
+      animation-duration: 6.4s;
+      animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
     }
 
     .text-bar.line-1 {
@@ -147,12 +148,12 @@
 
     .text-bar.line-2 {
       width: 92%;
-      animation-delay: 0.3s;
+      animation-delay: 0.6s;
     }
 
     .text-bar.line-3 {
       width: 64%;
-      animation-delay: 0.6s;
+      animation-delay: 1.2s;
     }
 
     .blurred-bars {
@@ -189,24 +190,27 @@
       width: 55%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
-      animation: barCalc 2.4s ease-in-out infinite;
+      animation: barCalc 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
     }
 
     .metric-row:nth-child(2) .metric-fill {
       background: linear-gradient(90deg, var(--green-mid), var(--green-dark));
-      animation-duration: 2.9s;
-      animation-delay: 0.35s;
+      animation-duration: 7.2s;
+      animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+      animation-delay: 0.8s;
     }
 
     .metric-row:nth-child(3) .metric-fill {
-      animation-duration: 2.1s;
-      animation-delay: 0.7s;
+      animation-duration: 5.2s;
+      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      animation-delay: 1.4s;
     }
 
     .metric-row:nth-child(4) .metric-fill {
       background: var(--green-mid);
-      animation-duration: 3.2s;
-      animation-delay: 0.5s;
+      animation-duration: 8s;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.75, 1);
+      animation-delay: 1s;
     }
 
     @keyframes dotWave {
@@ -333,26 +337,20 @@
       const barEl = document.getElementById("progressBar");
 
       let current = 0;
-      const maxTarget = 98;
+      const target = 100;
 
       function tick() {
-        if (current < maxTarget) {
-          const remaining = maxTarget - current;
-          const step = Math.max(1, Math.ceil(remaining * 0.08));
-          current = Math.min(maxTarget, current + step);
+        if (current < target) {
+          const remaining = target - current;
+          const step = Math.max(1, Math.ceil(remaining * 0.05));
+          current = Math.min(target, current + step);
           percentEl.textContent = current + "%";
           barEl.style.width = current + "%";
 
-          const nextDelay = current > 80 ? 180 : 110;
-          setTimeout(tick, nextDelay);
-        } else {
-          // Hold briefly at 98%, then loop smoothly so embedded previews stay active
-          setTimeout(() => {
-            current = 0;
-            percentEl.textContent = "0%";
-            barEl.style.width = "0%";
-            setTimeout(tick, 350);
-          }, 1800);
+          if (current < target) {
+            const nextDelay = current > 85 ? 260 : 170;
+            setTimeout(tick, nextDelay);
+          }
         }
       }
 
