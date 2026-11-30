@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generating Result</title>
+  <style>
+    :root {
+      --green-dark: #14532D;
+      --green-mid: #447658;
+      --green-soft: rgba(68, 118, 88, 0.16);
+      --green-track: rgba(20, 83, 45, 0.10);
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background: var(--white);
+      color: var(--green-dark);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .loader-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--white);
+      border: 1px solid rgba(20, 83, 45, 0.14);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(20, 83, 45, 0.06);
+    }
+
+    /* Header: Percentage + "Generating Result..." */
+    .status-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .status-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--green-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .dots {
+      display: inline-flex;
+      margin-left: 1px;
+    }
+
+    .dots span {
+      display: inline-block;
+      animation: dotWave 1.4s infinite ease-in-out;
+      color: var(--green-mid);
+      font-weight: 700;
+    }
+
+    .dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .percent-readout {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--green-dark);
+    }
+
+    /* Main progress bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--green-track);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green-mid), var(--green-dark));
+      transition: width 0.18s ease-out;
+    }
+
+    /* Blurred calculation zone (bars + text lines) */
+    .blurred-workspace {
+      position: relative;
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--white);
+      border: 1px solid rgba(68, 118, 88, 0.16);
+      filter: blur(8px);
+      transform: translateZ(0);
+      user-select: none;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .blurred-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .text-bar {
+      height: 11px;
+      border-radius: 999px;
+      background: var(--green-dark);
+      animation: textCalc 2.2s ease-in-out infinite alternate;
+    }
+
+    .text-bar.secondary {
+      background: var(--green-mid);
+      animation-name: textCalcAlt;
+      animation-duration: 2.6s;
+    }
+
+    .text-bar.line-1 {
+      width: 78%;
+    }
+
+    .text-bar.line-2 {
+      width: 92%;
+      animation-delay: 0.3s;
+    }
+
+    .text-bar.line-3 {
+      width: 64%;
+      animation-delay: 0.6s;
+    }
+
+    .blurred-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .metric-label {
+      width: 84px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--green-mid);
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    .metric-track {
+      flex: 1;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      width: 55%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
+      animation: barCalc 2.4s ease-in-out infinite;
+    }
+
+    .metric-row:nth-child(2) .metric-fill {
+      background: linear-gradient(90deg, var(--green-mid), var(--green-dark));
+      animation-duration: 2.9s;
+      animation-delay: 0.35s;
+    }
+
+    .metric-row:nth-child(3) .metric-fill {
+      animation-duration: 2.1s;
+      animation-delay: 0.7s;
+    }
+
+    .metric-row:nth-child(4) .metric-fill {
+      background: var(--green-mid);
+      animation-duration: 3.2s;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes dotWave {
+      0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.35;
+      }
+      30% {
+        transform: translateY(-3px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes barCalc {
+      0% {
+        width: 24%;
+      }
+      35% {
+        width: 86%;
+      }
+      70% {
+        width: 48%;
+      }
+      100% {
+        width: 24%;
+      }
+    }
+
+    @keyframes textCalc {
+      0% {
+        transform: scaleX(0.72);
+        transform-origin: left;
+        opacity: 0.55;
+      }
+      50% {
+        transform: scaleX(1);
+        transform-origin: left;
+        opacity: 0.95;
+      }
+      100% {
+        transform: scaleX(0.8);
+        transform-origin: left;
+        opacity: 0.65;
+      }
+    }
+
+    @keyframes textCalcAlt {
+      0% {
+        transform: scaleX(0.95);
+        transform-origin: left;
+        opacity: 0.85;
+      }
+      50% {
+        transform: scaleX(0.58);
+        transform-origin: left;
+        opacity: 0.45;
+      }
+      100% {
+        transform: scaleX(0.9);
+        transform-origin: left;
+        opacity: 0.8;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dots span,
+      .text-bar,
+      .metric-fill {
+        animation: none !important;
+      }
+      .progress-fill {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader-card" role="status" aria-live="polite">
+    <div class="status-header">
+      <div class="status-label-wrap">
+        <span>Generating Result</span>
+        <span class="dots" aria-hidden="true">
+          <span>.</span><span>.</span><span>.</span>
+        </span>
+      </div>
+      <div class="percent-readout" id="percentText">0%</div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="blurred-workspace" aria-hidden="true">
+      <div class="blurred-lines">
+        <div class="text-bar line-1"></div>
+        <div class="text-bar secondary line-2"></div>
+        <div class="text-bar line-3"></div>
+      </div>
+
+      <div class="blurred-bars">
+        <div class="metric-row">
+          <div class="metric-label"></div>
+          <div class="metric-track"><div class="metric-fill"></div></div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-label"></div>
+          <div class="metric-track"><div class="metric-fill"></div></div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-label"></div>
+          <div class="metric-track"><div class="metric-fill"></div></div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-label"></div>
+          <div class="metric-track"><div class="metric-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const percentEl = document.getElementById("percentText");
+      const barEl = document.getElementById("progressBar");
+
+      let current = 0;
+      const maxTarget = 98;
+
+      function tick() {
+        if (current < maxTarget) {
+          const remaining = maxTarget - current;
+          const step = Math.max(1, Math.ceil(remaining * 0.08));
+          current = Math.min(maxTarget, current + step);
+          percentEl.textContent = current + "%";
+          barEl.style.width = current + "%";
+
+          const nextDelay = current > 80 ? 180 : 110;
+          setTimeout(tick, nextDelay);
+        } else {
+          // Hold briefly at 98%, then loop smoothly so embedded previews stay active
+          setTimeout(() => {
+            current = 0;
+            percentEl.textContent = "0%";
+            barEl.style.width = "0%";
+            setTimeout(tick, 350);
+          }, 1800);
+        }
+      }
+
+      tick();
+    })();
+  </script>
+</body>
+</html>
