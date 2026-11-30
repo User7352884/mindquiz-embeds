@@ -359,3 +359,42 @@
         <div class="metric-row">
           <div class="metric-label"></div>
           <div
+<script>
+    (function () {
+      function startCounter() {
+        const cardEl = document.getElementById("loaderCard");
+        const percentEl = document.getElementById("percentText");
+        const barEl = document.getElementById("progressBar");
+
+        if (!cardEl || !percentEl || !barEl) return;
+
+        let current = 0;
+        const target = 100;
+
+        function stepProgress() {
+          if (current >= target) return;
+
+          const remaining = target - current;
+          const increment = Math.max(1, Math.ceil(remaining * 0.05));
+          current = Math.min(target, current + increment);
+
+          percentEl.textContent = current + "%";
+          barEl.style.width = current + "%";
+
+          if (current >= target) {
+            cardEl.classList.add("is-complete");
+            clearInterval(timer);
+          }
+        }
+
+        stepProgress();
+        const timer = setInterval(stepProgress, 180);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startCounter);
+      } else {
+        startCounter();
+      }
+    })();
+  </script>
