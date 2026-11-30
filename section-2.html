@@ -35,6 +35,36 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      position: relative;
+    }
+
+    .wait-dots {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      pointer-events: none;
+      opacity: 1;
+      animation: waitDotsFadeOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) 7.75s forwards;
+    }
+
+    .wait-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green-mid);
+      animation: dotPulse 1.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .wait-dots span:nth-child(2) {
+      background: var(--green-dark);
+      animation-delay: 0.22s;
+    }
+
+    .wait-dots span:nth-child(3) {
+      animation-delay: 0.44s;
     }
 
     .section-fade {
@@ -121,6 +151,27 @@
       color: var(--green-mid);
     }
 
+    @keyframes dotPulse {
+      0%, 60%, 100% {
+        transform: translateY(0) scale(0.85);
+        opacity: 0.35;
+      }
+      30% {
+        transform: translateY(-4px) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes waitDotsFadeOut {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
     @keyframes revealSection {
       from {
         opacity: 0;
@@ -133,6 +184,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .wait-dots {
+        display: none !important;
+      }
       .section-fade {
         animation: none !important;
         opacity: 1 !important;
@@ -142,6 +196,12 @@
   </style>
 </head>
 <body>
+  <div class="wait-dots" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
   <div class="section-fade">
     <div class="saved-banner" role="status">results saved for 15 min</div>
     <h2>Your full report is ready to unlock</h2>
