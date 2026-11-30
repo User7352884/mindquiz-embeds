@@ -44,7 +44,7 @@
       box-shadow: 0 10px 30px rgba(20, 83, 45, 0.06);
     }
 
-    /* Header: Percentage + "Generating Result..." */
+    /* Header: Status label + Percentage */
     .status-header {
       display: flex;
       align-items: baseline;
@@ -80,6 +80,32 @@
 
     .dots span:nth-child(3) {
       animation-delay: 0.5s;
+    }
+
+    .ready-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: rgba(68, 118, 88, 0.14);
+      border: 1px solid rgba(20, 83, 45, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .loader-card.is-complete .loading-text {
+      display: none;
+    }
+
+    .loader-card.is-complete .ready-badge {
+      display: inline-flex;
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .percent-readout {
@@ -213,6 +239,13 @@
       animation-delay: 1s;
     }
 
+    /* Freeze all animations cleanly once 100% is reached */
+    .loader-card.is-complete .dots span,
+    .loader-card.is-complete .text-bar,
+    .loader-card.is-complete .metric-fill {
+      animation-play-state: paused;
+    }
+
     @keyframes dotWave {
       0%, 60%, 100% {
         transform: translateY(0);
@@ -281,20 +314,24 @@
       .metric-fill {
         animation: none !important;
       }
-      .progress-fill {
+      .progress-fill,
+      .ready-badge {
         transition: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <div class="loader-card" role="status" aria-live="polite">
+  <div class="loader-card" id="loaderCard" role="status" aria-live="polite">
     <div class="status-header">
       <div class="status-label-wrap">
-        <span>Generating Result</span>
-        <span class="dots" aria-hidden="true">
-          <span>.</span><span>.</span><span>.</span>
+        <span class="loading-text">
+          <span>Generating Result</span>
+          <span class="dots" aria-hidden="true">
+            <span>.</span><span>.</span><span>.</span>
+          </span>
         </span>
+        <span class="ready-badge" id="readyBadge">Result ready</span>
       </div>
       <div class="percent-readout" id="percentText">0%</div>
     </div>
@@ -321,41 +358,4 @@
         </div>
         <div class="metric-row">
           <div class="metric-label"></div>
-          <div class="metric-track"><div class="metric-fill"></div></div>
-        </div>
-        <div class="metric-row">
-          <div class="metric-label"></div>
-          <div class="metric-track"><div class="metric-fill"></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const percentEl = document.getElementById("percentText");
-      const barEl = document.getElementById("progressBar");
-
-      let current = 0;
-      const target = 100;
-
-      function tick() {
-        if (current < target) {
-          const remaining = target - current;
-          const step = Math.max(1, Math.ceil(remaining * 0.05));
-          current = Math.min(target, current + step);
-          percentEl.textContent = current + "%";
-          barEl.style.width = current + "%";
-
-          if (current < target) {
-            const nextDelay = current > 85 ? 260 : 170;
-            setTimeout(tick, nextDelay);
-          }
-        }
-      }
-
-      tick();
-    })();
-  </script>
-</body>
-</html>
+          <div
