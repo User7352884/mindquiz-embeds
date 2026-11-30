@@ -13,6 +13,7 @@
       --red-faded-border: rgba(185, 28, 28, 0.24);
       --red-faded-text: #8B2626;
       --amber-border: rgba(217, 119, 6, 0.42);
+      --amber-icon: rgba(180, 83, 9, 0.78);
     }
 
     * {
@@ -88,10 +89,30 @@
     }
 
     .why-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
       font-size: 13.5px;
       font-weight: 700;
       color: var(--green-dark);
       margin-bottom: 4px;
+    }
+
+    .info-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1.3px solid var(--amber-icon);
+      color: var(--amber-icon);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
     .why-text {
@@ -132,7 +153,10 @@
     <div class="price-line">£1.99 one time at checkout</div>
 
     <div class="why-box">
-      <div class="why-title">Why do we ask a small fee on your results</div>
+      <div class="why-title">
+        <span class="info-icon" aria-hidden="true">i</span>
+        <span>Why do we ask a small fee on your results</span>
+      </div>
       <div class="why-text">
         It keeps MindQuiz completely ad free, private, and secure without ever selling your data.
       </div>
