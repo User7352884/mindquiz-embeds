@@ -355,7 +355,10 @@
     }
 
     .saved-banner {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       width: 100%;
       background: var(--red-faded-bg);
       border: 1px solid var(--red-faded-border);
@@ -365,6 +368,13 @@
       padding: 7px 12px;
       border-radius: 8px;
       margin-bottom: 16px;
+    }
+
+    .no-refresh-note {
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0.9;
+      text-align: right;
     }
 
     .section-fade h2 {
@@ -624,7 +634,10 @@
       </div>
 
       <div class="section-fade">
-        <div class="saved-banner" role="status">results saved for 15 min</div>
+        <div class="saved-banner" role="status">
+          <span>results saved for 15 min</span>
+          <span class="no-refresh-note">do not refresh page</span>
+        </div>
         <h2>Your full report is ready to unlock</h2>
         <p>
           The next step takes you to checkout for a one time payment of £1.99 / $1.60 so you can
