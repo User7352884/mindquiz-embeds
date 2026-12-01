@@ -31,15 +31,17 @@
       background: var(--white);
       color: var(--green-dark);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: auto;
+      min-height: 0;
+      overflow-x: hidden;
     }
 
     body {
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
+      justify-content: flex-start;
+      padding: 8px 16px 24px;
     }
 
     .funnel-stack {
