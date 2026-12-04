@@ -49,29 +49,7 @@
       max-width: 560px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-    }
-
-    .saved-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      width: 100%;
-      background: var(--red-faded-bg);
-      border: 1px solid var(--red-faded-border);
-      color: var(--red-faded-text);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 8px;
-    }
-
-    .no-refresh-note {
-      font-size: 12.5px;
-      font-weight: 500;
-      opacity: 0.9;
-      text-align: right;
+      gap: 28px;
     }
 
     /* =========================
@@ -201,63 +179,31 @@
       justify-content: center;
       pointer-events: none;
       opacity: 0;
-      transform: scale(0.92) translateY(6px);
+      transform: scale(0.86) translateY(5px);
       transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      padding: 16px;
     }
 
     .loader-card.is-done .lock-overlay {
       opacity: 1;
       transform: scale(1) translateY(0);
-      pointer-events: auto;
     }
 
-    .lock-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--green-dark);
-      color: var(--white);
-      border: none;
-      border-radius: 16px;
-      padding: 13px 22px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(20, 83, 45, 0.22);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
-    }
-
-    .lock-cta-btn:hover {
-      background: #0f4223;
-      transform: scale(1.03);
-    }
-
-    .lock-cta-btn:active {
-      transform: scale(0.99);
-    }
-
-    .lock-cta-btn:focus-visible {
-      outline: 3px solid var(--green-mid);
-      outline-offset: 3px;
-    }
-
-    .lock-icon-box {
-      width: 20px;
-      height: 20px;
-      background: transparent;
-      color: currentColor;
-      display: inline-flex;
+    .lock-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      background: var(--white);
+      color: var(--green-dark);
+      border: 2px solid rgba(20, 83, 45, 0.16);
+      display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      box-shadow: 0 14px 34px rgba(20, 83, 45, 0.18);
     }
 
-    .lock-icon-box svg {
-      width: 20px;
-      height: 20px;
+    .lock-badge svg {
+      width: 44px;
+      height: 44px;
       display: block;
     }
 
@@ -371,7 +317,7 @@
 
     .wait-dots {
       position: absolute;
-      top: 12px;
+      top: 24px;
       left: 0;
       right: 0;
       display: flex;
@@ -408,7 +354,53 @@
       animation: revealSection 0.85s cubic-bezier(0.22, 1, 0.36, 1) 8s forwards;
     }
 
+    .saved-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      background: var(--red-faded-bg);
+      border: 1px solid var(--red-faded-border);
+      color: var(--red-faded-text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .no-refresh-note {
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0.9;
+      text-align: right;
+    }
+
+    .section-fade h2 {
+      font-size: 21px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-fade p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--green-mid);
+    }
+
+    .price-line {
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
     .why-box {
+      margin-top: 20px;
       background: var(--white);
       border: 1.5px solid var(--amber-border);
       border-radius: 10px;
@@ -558,8 +550,7 @@
         animation: none !important;
       }
       .progress-fill,
-      .lock-overlay,
-      .lock-cta-btn {
+      .lock-overlay {
         transition: none !important;
       }
       .wait-dots {
@@ -575,11 +566,6 @@
 </head>
 <body>
   <main class="funnel-stack">
-    <div class="saved-banner" role="status">
-      <span>results saved for 15 min</span>
-      <span class="no-refresh-note">do not refresh page</span>
-    </div>
-
     <!-- Section 1: Result Loader -->
     <div class="loader-card" id="loaderCard" role="status" aria-live="polite">
       <div class="status-header">
@@ -599,8 +585,8 @@
         <div class="progress-fill" id="progressFill"></div>
       </div>
 
-      <div class="calc-stage">
-        <div class="blurred-calc" aria-hidden="true">
+      <div class="calc-stage" aria-hidden="true">
+        <div class="blurred-calc">
           <div class="text-rows">
             <div class="calc-text t1"></div>
             <div class="calc-text alt t2"></div>
@@ -628,5 +614,89 @@
         </div>
 
         <div class="lock-overlay">
-          <button type="submit" class="lock-cta-btn" id="payNowBtn">
-            <span class="lock-icon-box" aria-hidden="
+          <div class="lock-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="10.5" width="17" height="11" rx="3" />
+              <path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5" />
+              <circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Checkout Bridge -->
+    <div class="bridge-stage">
+      <div class="wait-dots" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="section-fade">
+        <div class="saved-banner" role="status">
+          <span>results saved for 15 min</span>
+          <span class="no-refresh-note">do not refresh page</span>
+        </div>
+        <h2>Your full report is ready to unlock</h2>
+        <p>
+          The next step takes you to checkout for a one time payment of £1.99 / $1.60 so you can
+          read your complete results in full. Your results will be sent via email, you can change
+          the email in checkout.
+        </p>
+        <div class="price-line">£1.99 / $1.60 one time at checkout</div>
+
+        <div class="why-box">
+          <div class="why-title">
+            <span class="info-icon" aria-hidden="true">i</span>
+            <span>Why do we ask a small fee on your results</span>
+          </div>
+          <div class="why-text">
+            It keeps MindQuiz completely ad free, private, and secure without ever selling your data.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const cardEl = document.getElementById("loaderCard");
+      const percentEl = document.getElementById("percentValue");
+      const fillEl = document.getElementById("progressFill");
+
+      if (!cardEl || !percentEl || !fillEl) return;
+
+      let value = 0;
+
+      function advance() {
+        if (value >= 100) {
+          percentEl.textContent = "100%";
+          fillEl.style.width = "100%";
+          cardEl.classList.add("is-done");
+          return;
+        }
+
+        const remaining = 100 - value;
+        const step = Math.max(1, Math.ceil(remaining * 0.06));
+        value = Math.min(100, value + step);
+
+        percentEl.textContent = value + "%";
+        fillEl.style.width = value + "%";
+
+        if (value >= 100) {
+          cardEl.classList.add("is-done");
+        }
+      }
+
+      advance();
+      const intervalId = window.setInterval(function () {
+        advance();
+        if (value >= 100) {
+          window.clearInterval(intervalId);
+        }
+      }, 190);
+    })();
+  </script>
+</body>
+</html>
