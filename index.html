@@ -201,63 +201,31 @@
       justify-content: center;
       pointer-events: none;
       opacity: 0;
-      transform: scale(0.92) translateY(6px);
+      transform: scale(0.86) translateY(5px);
       transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      padding: 16px;
     }
 
     .loader-card.is-done .lock-overlay {
       opacity: 1;
       transform: scale(1) translateY(0);
-      pointer-events: auto;
     }
 
-    .lock-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--green-dark);
-      color: var(--white);
-      border: none;
-      border-radius: 16px;
-      padding: 13px 22px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(20, 83, 45, 0.22);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
-    }
-
-    .lock-cta-btn:hover {
-      background: #0f4223;
-      transform: scale(1.03);
-    }
-
-    .lock-cta-btn:active {
-      transform: scale(0.99);
-    }
-
-    .lock-cta-btn:focus-visible {
-      outline: 3px solid var(--green-mid);
-      outline-offset: 3px;
-    }
-
-    .lock-icon-box {
-      width: 20px;
-      height: 20px;
-      background: transparent;
-      color: currentColor;
-      display: inline-flex;
+    .lock-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      background: var(--white);
+      color: var(--green-dark);
+      border: 2px solid rgba(20, 83, 45, 0.16);
+      display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      box-shadow: 0 14px 34px rgba(20, 83, 45, 0.18);
     }
 
-    .lock-icon-box svg {
-      width: 20px;
-      height: 20px;
+    .lock-badge svg {
+      width: 44px;
+      height: 44px;
       display: block;
     }
 
@@ -558,8 +526,7 @@
         animation: none !important;
       }
       .progress-fill,
-      .lock-overlay,
-      .lock-cta-btn {
+      .lock-overlay {
         transition: none !important;
       }
       .wait-dots {
@@ -599,8 +566,8 @@
         <div class="progress-fill" id="progressFill"></div>
       </div>
 
-      <div class="calc-stage">
-        <div class="blurred-calc" aria-hidden="true">
+      <div class="calc-stage" aria-hidden="true">
+        <div class="blurred-calc">
           <div class="text-rows">
             <div class="calc-text t1"></div>
             <div class="calc-text alt t2"></div>
@@ -628,16 +595,13 @@
         </div>
 
         <div class="lock-overlay">
-          <button type="submit" class="lock-cta-btn" id="payNowBtn">
-            <span class="lock-icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3.5" y="10.5" width="17" height="11" rx="3" />
-                <path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5" />
-                <circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none" />
-              </svg>
-            </span>
-            <span>Pay Now (£1.99 / $1.60)</span>
-          </button>
+          <div class="lock-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="10.5" width="17" height="11" rx="3" />
+              <path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5" />
+              <circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
         </div>
       </div>
     </div>
@@ -669,41 +633,6 @@
       const cardEl = document.getElementById("loaderCard");
       const percentEl = document.getElementById("percentValue");
       const fillEl = document.getElementById("progressFill");
-      const payNowBtn = document.getElementById("payNowBtn");
-
-      function triggerTallySubmit() {
-        try {
-          if (window.parent && window.parent !== window && window.parent.document) {
-            const parentSubmit = window.parent.document.querySelector('.tally-submit-button button[type="submit"], form button[type="submit"]');
-            if (parentSubmit) {
-              parentSubmit.click();
-              return;
-            }
-          }
-        } catch (err) {
-          // Cross-origin iframe blocks direct parent DOM access; fall back to postMessage
-        }
-
-        const localForm = payNowBtn ? payNowBtn.closest("form") : null;
-        if (localForm) {
-          if (typeof localForm.requestSubmit === "function") {
-            localForm.requestSubmit();
-          } else {
-            localForm.submit();
-          }
-        }
-
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ type: "MINDQUIZ_PAY_NOW_SUBMIT" }, "*");
-        }
-      }
-
-      if (payNowBtn) {
-        payNowBtn.addEventListener("click", function (event) {
-          event.preventDefault();
-          triggerTallySubmit();
-        });
-      }
 
       if (!cardEl || !percentEl || !fillEl) return;
 
