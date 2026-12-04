@@ -671,16 +671,37 @@
       const fillEl = document.getElementById("progressFill");
       const payNowBtn = document.getElementById("payNowBtn");
 
-      if (payNowBtn) {
-        payNowBtn.addEventListener("click", function () {
-          const parentForm = payNowBtn.closest("form");
-          if (parentForm) {
-            if (typeof parentForm.requestSubmit === "function") {
-              parentForm.requestSubmit();
-            } else {
-              parentForm.submit();
+      function triggerTallySubmit() {
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentSubmit = window.parent.document.querySelector('.tally-submit-button button[type="submit"], form button[type="submit"]');
+            if (parentSubmit) {
+              parentSubmit.click();
+              return;
             }
           }
+        } catch (err) {
+          // Cross-origin iframe blocks direct parent DOM access; fall back to postMessage
+        }
+
+        const localForm = payNowBtn ? payNowBtn.closest("form") : null;
+        if (localForm) {
+          if (typeof localForm.requestSubmit === "function") {
+            localForm.requestSubmit();
+          } else {
+            localForm.submit();
+          }
+        }
+
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "MINDQUIZ_PAY_NOW_SUBMIT" }, "*");
+        }
+      }
+
+      if (payNowBtn) {
+        payNowBtn.addEventListener("click", function (event) {
+          event.preventDefault();
+          triggerTallySubmit();
         });
       }
 
