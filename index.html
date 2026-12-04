@@ -41,7 +41,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 0 16px 24px;
+      padding: 0 16px 16px;
     }
 
     .funnel-stack {
@@ -49,7 +49,7 @@
       max-width: 560px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
     }
 
     .saved-banner {
@@ -82,7 +82,7 @@
       background: var(--white);
       border: 1px solid rgba(20, 83, 45, 0.14);
       border-radius: 16px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 10px 30px rgba(20, 83, 45, 0.06);
     }
 
@@ -91,7 +91,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .status-left {
@@ -164,7 +164,7 @@
       background: var(--green-track);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .progress-fill {
@@ -197,8 +197,10 @@
       position: absolute;
       inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       pointer-events: none;
       opacity: 0;
       transform: scale(0.86) translateY(5px);
@@ -211,9 +213,9 @@
     }
 
     .lock-badge {
-      width: 84px;
-      height: 84px;
-      border-radius: 24px;
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
       background: var(--white);
       color: var(--green-dark);
       border: 2px solid rgba(20, 83, 45, 0.16);
@@ -224,9 +226,20 @@
     }
 
     .lock-badge svg {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       display: block;
+    }
+
+    .unlock-caption {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 83, 45, 0.14);
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.08);
     }
 
     .text-rows {
@@ -334,12 +347,11 @@
     .bridge-stage {
       position: relative;
       width: 100%;
-      padding: 0 4px;
     }
 
     .wait-dots {
       position: absolute;
-      top: 12px;
+      top: 10px;
       left: 0;
       right: 0;
       display: flex;
@@ -380,7 +392,7 @@
       background: var(--white);
       border: 1.5px solid var(--amber-border);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 13px 15px;
     }
 
     .why-title {
@@ -412,8 +424,26 @@
 
     .why-text {
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.45;
       color: var(--green-mid);
+    }
+
+    .offer-strip {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--green-dark);
+      font-weight: 600;
+      padding: 0 2px;
+    }
+
+    .offer-sub {
+      color: var(--green-mid);
+      font-weight: 500;
     }
 
     /* =========================
@@ -544,7 +574,7 @@
   <main class="funnel-stack">
     <div class="saved-banner" role="status">
       <span>results saved for 15 min</span>
-      <span class="no-refresh-note">do not refresh page</span>
+      <span class="no-refresh-note">answers locked in</span>
     </div>
 
     <!-- Section 1: Result Loader -->
@@ -602,6 +632,7 @@
               <circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none" />
             </svg>
           </div>
+          <div class="unlock-caption">Full breakdown ready</div>
         </div>
       </div>
     </div>
@@ -623,6 +654,11 @@
           <div class="why-text">
             It keeps MindQuiz completely ad free, private, and secure without ever selling your data.
           </div>
+        </div>
+
+        <div class="offer-strip">
+          <span>One-time: £1.99 / $1.60</span>
+          <span class="offer-sub">Sent to your email + instant view</span>
         </div>
       </div>
     </div>
